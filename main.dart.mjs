@@ -198,7 +198,7 @@ class CompiledApp {
       HC: x0 => x0.remove(),
       HD: x0 => x0.clientX,
       HE: (p, s, f) => p.then(s, (e) => f(e, e === undefined)),
-      HF: s => s.toUpperCase(),
+      HF: (x0,x1) => x0[x1],
       HG: x0 => x0.maxWidth,
       HH: x0 => x0.arrayBuffer(),
       HI: (wasmFunction,f) => finalizeWrapper(f, function(x0) { return wasmFunction(f,arguments.length,x0) }),
@@ -215,7 +215,7 @@ class CompiledApp {
       IC: (x0,x1) => x0.appendChild(x1),
       ID: (x0,x1,x2) => x0.addEventListener(x1,x2),
       IE: (o, i) => o[i],
-      IF: (x0,x1) => x0.test(x1),
+      IF: x0 => x0.index,
       IG: x0 => x0.minHeight,
       IH: o => {
         if (o === null || o === undefined) return 0;
@@ -235,7 +235,7 @@ class CompiledApp {
       JC: (x0,x1) => x0.append(x1),
       JD: (x0,x1,x2) => x0.setAttribute(x1,x2),
       JE: o => o.length,
-      JF: (x0,x1) => x0[x1],
+      JF: s => s.toUpperCase(),
       JG: x0 => x0.minWidth,
       JH: x0 => x0.status,
       JI: x0 => x0.close(),
@@ -280,7 +280,7 @@ class CompiledApp {
         if (o instanceof Promise) return 18;
         return 19;
       },
-      KF: x0 => x0.index,
+      KF: (x0,x1) => x0.test(x1),
       KG: (x0,x1) => x0.removeProperty(x1),
       KH: (x0,x1) => x0.fetch(x1),
       KI: (x0,x1) => { x0.onerror = x1 },
