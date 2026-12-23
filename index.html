@@ -53,6 +53,48 @@
     For more details:
     * https://docs.flutter.dev/platform-integration/web/initialization
   -->
-  <script src="flutter_bootstrap.js" async></script>
+  <script>
+    // 배포 서버가 파일을 10분 동안 저장해 쓰게 해서, 앱을 띄우기 전에 바뀐 파일만 새로 받음
+    // 저장된 적 없는 파일은 앱이 어차피 새로 받으므로 건너뜀. 수영 기록과 설정은 건드리지 않음
+    (async () => {
+      const files = [
+        'flutter_bootstrap.js',
+        'main.dart.mjs',
+        'main.dart.wasm',
+        'main.dart.js',
+        'assets/AssetManifest.bin.json',
+        'assets/FontManifest.json',
+        'assets/fonts/MaterialIcons-Regular.otf',
+      ];
+      const isStored = async (file) => {
+        try {
+          const stored = await fetch(file, { cache: 'only-if-cached', mode: 'same-origin' });
+          await stored.body?.cancel();
+          return stored.ok;
+        } catch (_) {
+          return false;
+        }
+      };
+      const refresh = async (file) => {
+        if (!(await isStored(file))) return;
+        // 답이 3초 넘게 없으면 저장된 파일로 띄움, 답이 온 뒤에는 다 받을 때까지 기다림
+        const stop = new AbortController();
+        const timer = setTimeout(() => stop.abort(), 3000);
+        try {
+          const latest = await fetch(file, { cache: 'no-cache', signal: stop.signal });
+          clearTimeout(timer);
+          await latest.arrayBuffer();
+        } catch (_) {
+          // 인터넷이 끊겼으면 확인하지 않고 그대로 띄움
+        } finally {
+          clearTimeout(timer);
+        }
+      };
+      await Promise.all(files.map(refresh));
+      const app = document.createElement('script');
+      app.src = 'flutter_bootstrap.js';
+      document.body.append(app);
+    })();
+  </script>
 </body>
 </html>
