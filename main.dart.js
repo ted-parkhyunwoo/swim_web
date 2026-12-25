@@ -43903,7 +43903,7 @@ n=a.c3()
 m=A.bk0(a,i)
 l=a.Ia()?B.hs:B.iR
 k=A.bjY(a,B.afd)
-j=a1===B.bn&&a.c3()<f
+j=a1===B.bn&&!e&&a.c3()<f
 return A.aul(!1,h,j,e,o,!1,r,p,!1,s,i,!1,k,m,l,0.35+n*0.3,a1,!1,!1,1)},
 bGR(a){if(a<=0.06)return 0
 return 100+78*B.d.az((a-0.06)/0.3,0,1)},
@@ -45946,12 +45946,18 @@ m=r.N(0,new A.e(d,c+f*3))
 l=g?o.$2(-23.8,2.8):n.N(0,new A.e(b,a))
 a0.Dv(B.a4r,new A.auU(a0,r,m,n,g?o.$2(-19.5,2.1):A.ns(n,l,4.5,!0),l,g,q,p,k,f,e,h))
 j.restore()},
-av2(a){var s,r=a.e
-A:{s=a.f||a.y
-if(s){s=8
-break A}if(r==null){s=a.ay.a[1]
-break A}if(B.mk===r){s=1.6
-break A}if(B.ia===r){s=1.2
+av2(a){var s,r,q,p,o=a.e
+A:{s=8
+if(a.f)break A
+r=B.mk===o
+if(r&&a.y){s=2
+break A}q=B.ia===o
+if(q&&a.y){s=1.6
+break A}p=o==null
+if(p&&a.y)break A
+if(p){s=a.ay.a[1]
+break A}if(r){s=1.6
+break A}if(q){s=1.2
 break A}s=null}return s},
 bk5(a5,a6,a7){var s,r,q,p,o,n,m,l,k,j,i,h,g,f,e,d,c,b,a,a0=a5.e!=null,a1=new A.e(-15,a6),a2=a5.c*6.283185307179586*A.av2(a5),a3=a0?0:a5.ay.a[4],a4=a5.f
 if(a4)s=1.7
